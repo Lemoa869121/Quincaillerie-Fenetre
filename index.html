@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quincaillerie fenêtres</title>
+<meta name="claude:search" content="Calculateur de quincaillerie pour fenêtres Forster unico et unico XS, à 1 ou 2 vantaux et à soufflet. On saisit les dimensions de feuillure, la poignée et le ferrage ; la page donne les références et quantités à commander, avec un dessin de la fenêtre. Configurateur bleu Forster, sélecteur de ferrage, OF, OB.">
+<style>
+/* VOICE outil de travail ; IDEA configurateur Forster, même charte que « Serrures et crémones »
+   PICTURE élévation de la fenêtre à l'échelle, pièces ajoutées en bleu
+   COLOUR bleu Forster #003c75, bleu 2 #0f4196, encre #051939, gris #dde2e9 ; TYPE Faktum
+   LAYOUT panneau gris de saisie à gauche, dessin et liste à droite */
+@font-face{font-family:Faktum;src:url(fonts/Faktum-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Faktum;src:url(fonts/Faktum-Medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:Faktum;src:url(fonts/Faktum-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+:root,:root[data-theme]{color-scheme:light;--blue:#003c75;--blue2:#0f4196;--ink:#051939;--grey:#dde2e9;--soft:#4a5870}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Faktum,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.w{max-width:1280px;margin:auto;padding-inline:max(2.5vw,16px)}p{margin:0}.soft{color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--blue);color:#fff}header .w{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-block:10px}
+header img{height:27px;display:block}header h1{font-size:18px;font-weight:500;margin:0;padding-left:16px;border-left:1px solid #ffffff4d;line-height:1.2}
+#pill{margin-left:auto;background:#fff;color:var(--blue);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:500}
+.app{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:24px;padding-block:24px;align-items:start}
+form{background:var(--grey);border-radius:12px;padding:20px;display:grid;gap:16px}
+label,legend{font-weight:500;font-size:15px;padding:0;display:block;margin-bottom:5px}
+input:not([type=radio],[type=checkbox]),select{width:100%;min-height:44px;font:inherit;padding:6px 10px;border:1px solid #b4bfce;background:#fff;color:var(--ink);border-radius:8px}
+fieldset{border:0;margin:0;padding:0}.seg{display:flex;gap:6px}.seg label{flex:1;margin:0;cursor:pointer;position:relative}
+.seg span{display:grid;place-items:center;text-align:center;min-height:44px;padding:4px 6px;line-height:1.15;border-radius:8px;background:#fff;border:1px solid #fff}.seg label:hover span{border-color:var(--blue2)}
+.seg input{position:absolute;opacity:0}.seg input:checked+span{background:var(--blue2);border-color:var(--blue2);color:#fff}
+:is(input,select,button):focus-visible,.seg input:focus-visible+span{outline:3px solid #7fa3e0;outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;flex:none;accent-color:var(--blue2)}.chk label{margin:0}
+.fig{position:relative;height:400px;border:1px solid var(--grey);border-radius:12px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:500 14px Faktum,sans-serif;fill:var(--ink)}
+.card{border:1px solid var(--grey);border-radius:12px;overflow:hidden;margin-top:20px}.head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:var(--blue);color:#fff;padding:8px 8px 8px 16px}.head h2{font-size:17px;font-weight:500;margin:0}
+button{font:inherit;font-weight:500;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#fff;color:var(--blue);cursor:pointer}button:hover{background:var(--grey)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 8px;vertical-align:top}td:first-child,th:first-child{padding-left:16px}td:last-child,th:last-child{padding-right:16px;text-align:right}th{font-size:14px;font-weight:500;color:var(--soft)}td{border-top:1px solid var(--grey)}
+.ref{font-weight:600;font-size:18px;white-space:nowrap;color:var(--blue)}.q{font-weight:600;font-size:18px;white-space:nowrap}.q .soft{font-weight:400}
+.msg{margin:16px 0 0;padding:12px 16px 12px 34px;border:1px solid #fed7aa;background:#fff7ed;color:#7c2d12;border-radius:12px;font-size:15px}.msg li{padding:3px 0}
+.err{border:1px solid #f0b4b4;background:#fdf0f0;color:#8f1414;border-radius:12px;padding:14px 16px;font-weight:500;margin-top:20px}
+@media(max-width:720px){.app{grid-template-columns:minmax(0,1fr)}.fig{height:300px}#pill{display:none}}
+</style>
+<header><div class="w"><img src="logo-forster-blanc.svg" alt="Forster" width="143" height="27"><h1>Quincaillerie fenêtres</h1><span id="pill"></span></div></header>
+<main class="w app">
+<form id="f">
+<fieldset><legend>Système</legend><div class="seg"><label><input type="radio" name="sys" id="su" value="u" checked><span>unico</span></label><label><input type="radio" name="sys" id="sx" value="xs"><span>unico XS</span></label></div></fieldset>
+<fieldset><legend>Ouverture</legend><div class="seg"><label><input type="radio" name="ouv" id="oOF" value="OF"><span>OF</span></label><label><input type="radio" name="ouv" id="oOB" value="OB" checked><span>OB</span></label><label id="lS"><input type="radio" name="ouv" id="oS" value="S"><span>Soufflet</span></label></div></fieldset>
+<div id="bF"><label for="fer">Ferrage</label><select id="fer"></select></div>
+<fieldset id="bN"><legend>Fenêtre</legend><div class="seg"><label><input type="radio" name="n" id="n1" value="1" checked><span>1 vantail</span></label><label><input type="radio" name="n" id="n2" value="2"><span>2 vantaux</span></label></div></fieldset>
+<fieldset id="bD"><legend>Sens DIN <span id="dinp"></span></legend><div class="seg"><label><input type="radio" name="din" id="dl" value="L"><span>Gauche</span></label><label><input type="radio" name="din" id="dr" value="R" checked><span>Droite</span></label></div></fieldset>
+<div class="two"><div><label for="w" id="wl">Largeur FFB</label><input id="w" type="number" inputmode="numeric" value="900"></div><div id="bS"><label for="s">Semi-fixe SFB</label><input id="s" type="number" inputmode="numeric" value="900"></div></div>
+<div class="two"><div><label for="h">Hauteur FFH</label><input id="h" type="number" inputmode="numeric" value="1500"></div><div id="bG"><label for="g">Poignée GH</label><input id="g" type="number" inputmode="numeric" value="750"></div></div>
+<p class="soft" id="free"></p>
+<div id="bProf"><label for="prof">Profilé de vantail</label><select id="prof"><option>530.800</option><option>531.801</option></select></div>
+<div id="bDorm"><label for="dorm">Dormant en bas</label><select id="dorm"><option value="30">30 mm</option><option value="50">50 mm</option></select></div>
+<div><label for="p">Poignée</label><select id="p"></select></div>
+<div id="bCap"><label for="cap">Caches</label><select id="cap"></select></div>
+<div><label for="k">Poids du vitrage (kg/m²), facultatif</label><input id="k" inputmode="decimal" placeholder="ex. 35"><p class="soft" style="margin-top:4px">2,5 kg/m² par mm de verre : 44.2/16/6 fait environ 35.</p></div>
+<div class="chk" id="bTc"><input type="checkbox" id="tc"><label for="tc">Transmission de charge 807828</label></div>
+<div class="chk" id="bLim"><input type="checkbox" id="lim"><label for="lim">Limiteur d’ouverture 807829</label></div>
+<div class="chk" id="bX"><input type="checkbox" id="x"><label for="x">Dernier recours : prolongateur 987871</label></div>
+<p class="soft">Cotes de feuillure en mm : FFB = largeur du vantail − 40, FFH = hauteur − 40.</p>
+</form>
+<section aria-live="polite">
+<div class="fig"><svg id="d" role="img" aria-label="Élévation de la fenêtre avec les pièces ajoutées"></svg></div>
+<div id="out"></div>
+</section>
+</main>
+<footer class="w soft" style="padding-bottom:28px">Sources : catalogues Forster unico 3.3 (V2.0, 10-26) et unico XS VUXF 3.3 (06/23). XS : prolongateurs, gâches 987845 et 987871 selon les règles internes.</footer>
+<script>{
+//LOGIC
+const COL=[[360,410],[411,600],[601,800],[801,1000],[1001,1200],[1201,1400]];
+// [hauteur min, hauteur max, GH min, GH max, écart mini hauteur-GH, écart maxi sans prolongateur]
+const END=[[1201,1600,601,800,600,800],[1601,2000,801,1000,800,1000],[2001,2400,1001,1200,1000,1200]];
+const ROW={P:[[520,620,260,310,260,310],[621,800,311,400,310,400],[801,1200,401,600,400,600],...END],S:[[520,750,260,375,260,375],[751,900,376,450,375,450],[901,1200,451,600,450,600],...END]};
+const REF={P:[[101,103,105,107,109,111],[113,115,117,119,121,123],[125,127,129,131,133,135],[137,139,141,143,145,147],[0,151,153,155,0,0],[0,0,163,165,0,0]],
+S:[[948,902,904,906,908,910],[950,912,914,916,918,920],[952,922,924,926,928,930],[958,932,934,936,938,940],[0,942,944,946,0,0],[0,0,954,956,0,0]]};
+const NAME={P:'vantail principal',S:'vantail semi-fixe'};
+function leaf(t,din,w,h,g){
+ const R=ROW[t],c=COL.findIndex(a=>w>=a[0]&&w<=a[1]),r=R.findIndex(a=>g>=a[2]&&g<=a[3]),n=NAME[t];
+ if(c<0)return{err:`Largeur du ${n} hors catalogue : 360 à 1400 mm.`};
+ const ok=R.filter((_,i)=>REF[t][c][i]),lo=ok[0][0],hi=ok.at(-1)[1];
+ if(h<lo||h>hi)return{err:`Pour cette largeur, la hauteur du ${n} doit être entre ${lo} et ${hi} mm.`};
+ if(r<0)return{err:'Hauteur de poignée hors catalogue : 260 à 1200 mm.'};
+ const a=R[r],num=REF[t][c][r];
+ if(h<g+a[4]&&t=='P'||h<a[0])return{err:`Poignée trop haute pour une hauteur de ${h} mm (${n}). Baissez la poignée ou passez en commande spéciale.`};
+ if(!num)return{err:`Pas de garniture pour cette largeur et cette hauteur de poignée (${n}).`};
+ const miss=Math.max(0,h-g-a[5]);
+ if(miss>600)return{err:`Il manque ${miss} mm au ${n}, plus que le plus long prolongateur (600 mm). Remontez la poignée ou passez en commande spéciale.`};
+ return{ref:'987'+(t=='P'?num+(din=='R'?1:0):num-(din=='R'?1:0))+' R',miss,low:h<g+a[4],off:h>a[1]||miss>0&&r<2,noAnti:r==0||t=='S'&&r==1,t,w};
+}
+const ext=(m,x)=>!m?'':x&&m>=130&&m<=330?'987871':m<=200?'987830':m<=400?'987831':'987832';
+function calc(i){
+ const {n,din,w,s,h,g,p,k,x}=i,E=[],W=[],L=new Map();
+ if(![w,h,g,...(n==2?[s]:[])].every(v=>v>0))return{err:['Remplissez toutes les dimensions.']};
+ const P=leaf('P',din,w,h,g),S=n==2?leaf('S',din,s,h,g):null,V=[P,...(S?[S]:[])];
+ for(const v of V)if(v.err)E.push(v.err);
+ if(E.length)return{err:[...new Set(E)]};
+ const add=(r,d,pos)=>{if(!L.has(r))L.set(r,{ref:r,d,q:0,pos:[]});const o=L.get(r);o.q++;o.pos.push(pos)};
+ const LEN={987830:'200 mm',987831:'400 mm',987832:'600 mm',987871:'330 mm, recoupable',987834:'400 mm, haut du semi-fixe'};
+ for(const v of V){
+  const e=ext(v.miss,x),b=v.t=='P'?'principal':'semi-fixe',pre=n==2?b+', ':'';
+  v.hand=v.t=='S'&&e=='987831'?'987834':e;v.hinge=e&&h>1200?e:'';
+  add(v.ref,'Garniture '+(v.t=='P'?'de base':'de semi-fixe'),n==2?b:'vantail');
+  if(v.hand)add(v.hand,'Prolongateur '+LEN[v.hand],pre+(v.t=='P'?'côté poignée':'côté crémone'));
+  if(v.hinge)add(v.hinge,'Prolongateur '+LEN[v.hinge],pre+'côté paumelles');
+ }
+ const ten=r=>r=='987831'||r=='987832';
+ for(const v of V){const pre=n==2?(v.t=='P'?'principal, ':'semi-fixe, '):'';
+  if(n==1&&ten(v.hand))add('987845','Gâche',pre+'côté poignée');
+  if(ten(v.hinge))add('987845','Gâche',pre+'côté paumelles');}
+ if(S&&(ten(P.hand)&&S.hand!='987834'||ten(S.hand)))W.push('Gâche au centre, entre les deux vantaux : à vérifier, elle n’est pas comptée.');
+ if(p)add(p,'Poignée de fenêtre',n==2?'principal':'vantail');
+ if(x&&V.every(v=>ext(v.miss,1)!='987871'))W.push('987871 non utilisable ici : il couvre de 130 à 330 mm manquants.');
+ if(V.some(v=>v.off))W.push('Hors standard du catalogue : le prolongateur va au-delà de ce que prévoit le PDF. À valider.');
+ if(S&&S.low)W.push('Poignée haute pour le semi-fixe : à vérifier.');
+ if(V.some(v=>v.noAnti))W.push('Garniture sans anti-fausse manœuvre : '+V.filter(v=>v.noAnti).map(v=>NAME[v.t]).join(' et ')+'.');
+ if(k>0)for(const v of V){const kg=Math.round(v.w*h/1e6*k);W.push(kg>100?`${NAME[v.t][0].toUpperCase()+NAME[v.t].slice(1)} : le vitrage seul fait environ ${kg} kg, au-dessus de 100 kg. Pas d’autre ferrage XS, à étudier en unico.`:`${NAME[v.t][0].toUpperCase()+NAME[v.t].slice(1)} : vitrage environ ${kg} kg, ajoutez les profilés. Poids à vérifier, 100 kg max.`)}
+ else W.push('Poids du vitrage non vérifié : 100 kg max. par vantail, à contrôler par vos soins.');
+ W.push('Vis et entretoises non comptées, à la charge du métallier.');
+ for(const v of V){v.pcs=[];if(v.hand)v.pcs.push({side:'handT',r:v.hand});if(v.hinge)v.pcs.push({side:'hinge',r:v.hinge})}
+ return{lines:[...L.values()],warn:W,V};
+}
+function free(i){const a=[];for(let g=260;g<=1200;g++){const P=leaf('P',i.din,i.w,i.h,g),S=i.n==2?leaf('S',i.din,i.s,i.h,g):P;if(!P.err&&!S.err&&!P.miss&&!S.miss&&!S.low){const l=a.at(-1);l&&l[1]==g-1?l[1]=g:a.push([g,g])}}return a}
+// ---- unico (catalogue 988302, V2.0 / 10-26)
+const UC={NX:[[311,410],[411,600],[601,800],[801,1000],[1001,1200],[1201,1400],[1401,1600]],D:[[430,600],[601,800],[801,1000],[1001,1200],[1201,1400]],PV:[[601,1600]]};
+const UK={NX:{P:[112,100,102,104,106,108,110],S:[912,900,902,904,906,908,910]},D:{P:[150,152,154,156,158],S:[950,952,954,956,958]},PV:{P:[180],S:[980]}};
+const UH={NX:2800,D:2600,PV:2800},FN={NX:'NX',D:'Designo',PV:'paumelle à visse'},PG={NX:'3.3.14 et 3.3.15',D:'3.3.37',PV:'3.3.58',S:'3.3.78 et 3.3.89'};
+const rep=(r,q)=>Array(q).fill(r);
+const c1=v=>{const i=v<=510?0:Math.ceil((v-510)/200);return[...rep('807816',i%2),...rep('807808',i>>1)]};
+const c2=v=>{const i=v<=510?0:Math.ceil((v-510)/100);return[...rep('807805',i%2),...rep('807816',i>>1&1),...rep('807808',i>>2)]};
+const sv=(v,a,b)=>{const i=v<=610?0:Math.ceil((v-610)/200);return[...rep(a,i%2),...rep(b,i>>1)]};
+const hinge=h=>rep('807809',h<=1200?0:h<=1800?1:h<=2400?2:3);
+const topPV=w=>w<=800?[]:w<=1000?['807816']:w<=1200?['807808']:w<=1400?['807809']:['807809','807805'];
+const DES={807805:'Verrouilleur médian 200 mm, sans tenon',807816:'Verrouilleur médian 200 mm',807808:'Verrouilleur médian 400 mm',807809:'Verrouilleur médian 600 mm',807821:'Extension semi-fixe bas 200 mm',807807:'Extension semi-fixe bas 400 mm',807820:'Extension semi-fixe haut 200 mm',807806:'Extension semi-fixe haut 400 mm',807830:'Gâche',807828:'Transmission de charge',807829:'Limiteur d’ouverture',987880:'Garniture de verrou 30 mm',987878:'Garniture de verrou 50 mm',807607:'Caches blancs, pour 5 vantaux',807608:'Caches argent, pour 5 vantaux',807609:'Caches titane, pour 5 vantaux',807610:'Caches blancs, pour 10 paumelles',807611:'Caches argent, pour 10 paumelles',807612:'Caches titane, pour 10 paumelles'};
+const interp=(T,k)=>{if(k<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(k<=T[i][0]){const[a,x]=T[i-1],[b,y]=T[i];return x+(y-x)*(k-a)/(b-a)}return 0};
+// lecture prudente des diagrammes : largeur maximale selon le poids du verre
+const LN=[[30,1600],[40,1440],[50,1320],[60,1230]],L80=[[30,1400],[40,1260],[50,1160]],L150=[[30,1350],[40,1205],[50,1105],[60,1030],[70,970],[80,915]];
+const TW=[601,800,1000,1200,1400,1600],TH=[800,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800];
+const TK=[[130,0,0,0,0,0],[170,140,110,90,80,0],[210,170,140,120,100,90],[250,200,170,140,120,110],[250,250,190,160,140,120],[250,250,210,190,160,140],[250,250,240,210,180,160],[250,250,250,230,200,180],[250,250,250,240,210,190],[250,250,250,250,230,210],[250,250,250,250,240,220]];
+const kgLeaf=(w,h,k)=>w*h/1e6*k+(w+h)/100;
+function passes(f,w,h,k){const e=kgLeaf(w,h,k);
+ if(f=='S')return e<=80;
+ if(f[0]=='P'){const r=TH.findLastIndex(x=>x<=h),c=TW.findIndex(x=>x>=w);return r>=0&&c>=0&&e<=Math.min(TK[r][c],f=='P531'?150:250)}
+ if(w/h>1.5)return false;
+ if(f=='N130'||f=='N150')return w>=311&&w<=1600&&h<=2800&&e<=(f=='N130'?130:150)&&w<=interp(LN,k)&&w*h<=3.1e6;
+ return w>=430&&w<=1400&&h<=2600&&e<=(f=='D80'?80:150)&&w<=interp(f=='D80'?L80:L150,k)}
+const LAB={N130:'NX palier 130 (130 kg)',N150:'NX palier 150 (150 kg, dormant 50 mm, ouverture à 164° max.)',D80:'Designo sans transmission de charge (80 kg)',D150:'Designo avec 807828 (150 kg)',P530:'paumelle à visse, profilé 530.800',P531:'paumelle à visse, profilé 531.801',S:'soufflet (80 kg)'};
+const opts=i=>i.ouv=='S'?['S']:i.fer=='NX'?['N130','N150']:i.fer=='D'?[i.tc?'D150':'D80']:[i.prof=='530.800'?'P530':'P531'];
+const alts=i=>i.ouv=='S'?[]:[...(i.fer=='D'?(i.tc?[]:['D150']):[]),...(i.fer=='D'?['N130','N150']:[]),...(i.ouv=='OF'?(i.fer=='PV'?(i.prof=='531.801'?['P530']:[]):['P530']):[])];
+function weightU(i,leaves){const W=[],all=(f,k)=>leaves.every(v=>passes(f,v.w,i.h,k)),pg=i.ouv=='S'?PG.S:PG[i.fer];
+ if(i.k>0){
+  W.push('Poids estimé : '+leaves.map(v=>`${v.n} ${Math.round(kgLeaf(v.w,i.h,i.k))} kg`).join(', ')+' (vitrage + profilés à 5 kg/m).');
+  const o=opts(i).find(f=>all(f,i.k));
+  if(o)W.push(`${LAB[o][0].toUpperCase()+LAB[o].slice(1)} : semble convenir.`);
+  else{const a=alts(i).find(f=>all(f,i.k));W.push('Ce ferrage ne passe pas, d’après une lecture prudente du catalogue. '+(a?`À essayer : ${LAB[a]}.`:i.ouv=='OB'&&all('P530',i.k)?'Pas d’autre solution en OB ; essayez la paumelle à visse en OF, à valider avec le client.':'Pas d’autre solution dans le catalogue, à étudier avec Forster.'))}
+ }else{let m=0;for(let k=10;k<=80;k++)if(opts(i).some(f=>all(f,k)))m=k;
+  W.push('Poids du vitrage non vérifié. '+(m?`Estimation : valable jusqu’à environ ${m} kg/m².`:'Même léger, il risque de dépasser les limites du ferrage.'))}
+ W.push(`Poids final à vérifier par l’utilisateur (catalogue p. ${pg}).`);return W}
+function calcU(i){
+ const{n,din,ouv,fer,w,s,h,g}=i,two=n==2&&ouv!='S',E=[],W=[],L=new Map(),V=[];
+ const add=(r,d,pos,q=1)=>{if(!q)return;if(!L.has(r))L.set(r,{ref:r,d,q:0,pos:[]});const o=L.get(r);o.q+=q;if(!o.pos.includes(pos))o.pos.push(pos)};
+ const small='Petite dimension : pièces spéciales nécessaires ';
+ if(ouv=='S'){
+  if(!(w>0&&h>0))return{err:['Remplissez toutes les dimensions.']};
+  const hmin=fer=='D'?450:350;
+  if(w>2400||w<520||fer=='D'&&w<521)E.push(`Largeur hors catalogue : ${fer=='D'?521:520} à 2400 mm.`);
+  else if(w<=620)E.push(small+'(crémone 807840 pour FFB 520 à 620). À étudier.');
+  if(h<hmin||h>1200)E.push(`Hauteur hors catalogue : ${hmin} à 1200 mm.`);
+  if(E.length)return{err:E};
+  const t=w<=1020?[]:w<=1420?rep('807816',2):w<=1820?rep('807808',2):w<=2220?[...rep('807808',2),...rep('807816',2)]:rep('807808',4);
+  add(fer=='D'?'887190':w<=1200?'887118':'887119','Garniture soufflet '+FN[fer],'vantail');
+  t.forEach(r=>add(r,DES[r],'en haut, côté crémone'));add('807830','Gâche','vantail',t.length+3);
+  if(fer=='D'&&w>1200){const r=i.dorm=='50'?'987878':'987880';add(r,DES[r],'milieu du vantail');W.push('Dormant d’au moins 30 mm en bas.')}
+  if(fer=='NX'){W.push('Dormant d’au moins 30 mm en bas.');if(i.cap)add(i.cap,DES[i.cap],'vantail')}
+  if(i.p)add(i.p,'Poignée de fenêtre','vantail');
+  W.push(...weightU(i,[{w,n:'vantail'}]),'Vis et entretoises non comptées, à la charge du métallier.');
+  return{lines:[...L.values()],warn:W,V:[{t:'P',w,pcs:t.map((r,j)=>({side:j%2?'topR':'topL',r}))}]}}
+ if(![w,h,g,...(two?[s]:[])].every(v=>v>0))return{err:['Remplissez toutes les dimensions.']};
+ const hi=UH[fer],col=x=>UC[fer].findIndex(a=>x>=a[0]&&x<=a[1]),rg=UC[fer][0][0]+' à '+UC[fer].at(-1)[1];
+ if(col(w)<0)E.push(`Largeur ${two?'du principal ':''}hors catalogue : ${rg} mm.`);
+ if(two&&col(s)<0)E.push(`Largeur du semi-fixe hors catalogue : ${rg} mm.`);
+ const lo=two?800:621;
+ if(h>hi||h<520)E.push(`Hauteur hors catalogue : 520 à ${hi} mm.`);
+ else if(h<lo)E.push(small+(two?'(807840, 807841 ou 807815 selon la hauteur, sous 800 mm en 2 vantaux). À étudier.':'(crémone 807840, GH 260 à 310, pour FFH 520 à 620). À étudier.'));
+ const gm=two?400:310,o=h-g;
+ if(!E.length){
+  if(g<gm||g>1310)E.push(`Hauteur de poignée hors catalogue : ${gm} à 1310 mm.`);
+  else if(g<h/3)E.push(`Poignée trop basse : au moins 1/3 de la hauteur, soit ${Math.ceil(h/3)} mm.`);
+  else if(o<gm)E.push(`Poignée trop haute : ${h-gm} mm au maximum pour cette hauteur.`);
+  else if(o>1710)E.push(`Poignée trop basse : ${h-1710} mm au minimum pour cette hauteur.`);}
+ if(fer!='PV')for(const x of two?[w,s]:[w])if(x/h>1.5)E.push('Vantail trop large pour sa hauteur : zone non autorisée du diagramme (largeur au plus 1,5 × hauteur).');
+ if(E.length)return{err:[...new Set(E)]};
+ const R=din=='R'?1:0,leaves=[];
+ for(const t of two?['P','S']:['P']){
+  const x=t=='P'?w:s,b=t=='P'?'principal':'semi-fixe',pre=two?b+', ':'',P=[],c=two?c2:c1;
+  add('887'+(UK[fer][t][col(x)]+R),'Garniture '+(t=='P'?'de base ':'semi-fixe ')+FN[fer],two?b:'vantail');
+  const lowP=t=='P'?c(g):sv(g,'807821','807807'),upP=t=='P'?c(o):sv(o,'807820','807806'),hg=hinge(h),bot=x>1200?['807809']:[],top=fer=='PV'?topPV(x):[],hs=t=='P'?'côté poignée':'côté crémone';
+  for(const[a,pos,side]of[[upP,hs+' en haut','handT'],[lowP,hs+' en bas','handB'],[hg,'côté paumelles','hinge'],[bot,'en bas','bot'],[top,'en haut','top']])a.forEach(r=>{add(r,DES[r],pre+pos);P.push({side,r})});
+  const ten=a=>a.filter(r=>r!='807805').length,ex=ten(hg)+ten(bot)+ten(top);
+  add('807830','Gâche',pre?b:'vantail',two?ex+(fer=='PV'?2:(x<800?2:3)+(t=='S'?1:0)):ex+ten(lowP)+ten(upP)+(fer=='PV'||x<800?3:4));
+  if(fer=='D'&&i.tc)add('807828',DES[807828],two?b:'vantail');
+  if(fer=='D'&&i.lim){if(x<520)W.push('Limiteur 807829 : à partir de 520 mm de large, non compté.');else add('807829',DES[807829],two?b:'vantail')}
+  V.push({t,w:x,pcs:P});leaves.push({w:x,n:two?b:'vantail'})}
+ if(fer=='NX'&&i.cap)add(i.cap,DES[i.cap],'fenêtre');
+ if(i.p)add(i.p,'Poignée de fenêtre',two?'principal':'vantail');
+ W.push(...weightU(i,leaves));
+ if(fer=='PV'&&i.k>0&&leaves.some(v=>kgLeaf(v.w,h,i.k)>=150))W.push('Vantail de 150 kg ou plus : prévoir les tôles à souder 947025 (inox) ou 947026 (acier).');
+ if(fer=='NX')W.push('Dormant : au moins 30 mm côté paumelles et plus de 20 mm en bas.');
+ if(fer=='D')W.push('Ouverture limitée à 90°'+(i.lim?'.':', limiteur 807829 recommandé.'));
+ W.push('Vis et entretoises non comptées, à la charge du métallier.');
+ return{lines:[...L.values()],warn:W,V}}
+
+const calcAll=i=>i.sys=='xs'?calc(i):calcU(i);
+//END
+const $=id=>document.getElementById(id),num=id=>parseFloat(String($(id).value).replace(',','.'))||0,rad=n=>document.querySelector(`input[name=${n}]:checked`).value;
+const UV={807816:5,807808:5,807809:5,807830:5},LEN={987830:200,987831:400,987832:600,987834:400,987871:330,807805:200,807816:200,807808:400,807809:600,807820:200,807821:200,807806:400,807807:400};
+let last=null,I=null;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function fill(id,list){const e=$(id),had=e.options.length,v=e.value,key=JSON.stringify(list);if(e.dataset.k==key)return;e.dataset.k=key;e.innerHTML=list.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('');if(had&&list.some(a=>a[0]==v))e.value=v}
+function draw(){
+ const svg=$('d'),W=svg.clientWidth,H=svg.clientHeight;if(!W||!I)return;
+ const S=I.ouv=='S',n=S?1:I.n,w1=I.w||900,w2=n==2?I.s||900:0,h=I.h||1400,tot=w1+w2,m={t:20,b:46,l:66,r:24};
+ const k=Math.min((W-m.l-m.r)/tot,(H-m.t-m.b)/h),x0=m.l+(W-m.l-m.r-tot*k)/2,y0=m.t+(H-m.t-m.b-h*k)/2,yb=y0+h*k;
+ const right=I.din=='R',L=n==2?(right?[['S',w2],['P',w1]]:[['P',w1],['S',w2]]):[['P',w1]];
+ let o='',x=x0;
+ for(const [t,w] of L){
+  const pw=w*k,hl=(t=='P')==right,v=last&&last.V&&last.V.find(a=>a.t==t),hx=hl?x:x+pw,ox=hl?x+pw:x;
+  o+=`<rect x="${x}" y="${y0}" width="${pw}" height="${h*k}" fill="#fff" stroke="var(--blue)" stroke-width="3"/>`;
+  const tilt=`M${x} ${yb}L${x+pw/2} ${y0}L${x+pw} ${yb}`,turn=`M${ox} ${y0}L${hx} ${(y0+yb)/2}L${ox} ${yb}`;
+  o+=`<path d="${S?tilt:turn+(I.ouv=='OB'&&t=='P'?tilt:'')}" fill="none" stroke="#9aa7b8" stroke-dasharray="6 5"/>`;
+  const off={};
+  for(const p of v?v.pcs:[]){
+   const len=(LEN[p.r]||400)*k,vert=['handT','handB','hinge'].includes(p.side),a=off[p.side]??(Math.min(110,(vert?h:w)*.1)*k);off[p.side]=a+len+3;
+   const left=p.side=='hinge'?!hl:hl;let rx,ry;
+   if(vert){rx=left?x+4:x+pw-12;ry=p.side=='handB'?yb-a-len:y0+a}
+   else{ry=p.side=='bot'?yb-12:y0+4;rx=p.side=='topR'||((p.side=='top'||p.side=='bot')&&!hl)?x+pw-a-len:x+a}
+   o+=`<rect x="${rx}" y="${ry}" width="${vert?8:len}" height="${vert?len:8}" fill="var(--blue2)"/>`;
+   if(vert&&pw>150&&len>18)o+=`<text x="${left?rx+13:rx-5}" y="${ry+len/2+5}" text-anchor="${left?'start':'end'}" paint-order="stroke" stroke="#fff" stroke-width="4">${p.r}</text>`}
+  if(S)o+=`<circle cx="${x+pw/2}" cy="${y0+14}" r="5" fill="var(--ink)"/>`;
+  else if(t=='P'&&I.g>0&&I.g<h){const gy=yb-I.g*k,ix=hl?hx+9:hx-9;
+   o+=`<path d="M${ix} ${gy}v${Math.max(26,130*k)}" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><circle cx="${ix}" cy="${gy}" r="5" fill="#fff" stroke="var(--ink)" stroke-width="2"/>`;
+   if(pw>90)o+=`<text x="${hl?ix+14:ix-14}" y="${gy+5}" text-anchor="${hl?'start':'end'}" paint-order="stroke" stroke="#fff" stroke-width="4">GH ${I.g}</text>`}
+  o+=`<text x="${x+pw/2}" y="${yb+20}" text-anchor="middle">${w}</text>`;
+  if(n==2&&pw>80)o+=`<text x="${x+pw/2}" y="${yb+38}" text-anchor="middle" style="fill:var(--soft)">${t=='P'?'principal':'semi-fixe'}</text>`;
+  x+=pw}
+ o+=`<path d="M${x0-14} ${y0}V${yb}M${x0-19} ${y0}h10M${x0-19} ${yb}h10" stroke="var(--ink)"/><text x="${x0-22}" y="${(y0+yb)/2+5}" text-anchor="end">${h}</text>`;
+ svg.innerHTML=o}
+const OUV={OF:'OF',OB:'OB',S:'soufflet'};
+function title(){return(I.sys=='xs'?'unico XS':'unico '+FN[I.fer])+', '+OUV[I.ouv]+(I.ouv=='S'?'':I.n==2?', 2 vantaux':', 1 vantail')}
+function text(){return`${title()}, FFB ${I.w}${I.n==2&&I.ouv!='S'?' + SFB '+I.s:''}, FFH ${I.h}${I.ouv=='S'?'':`, GH ${I.g}, DIN ${I.din=='R'?'droite':'gauche'}`}\n`+last.lines.map(l=>`${l.ref}\t${l.q}\t${l.d}`).join('\n')+'\n\n'+last.warn.map(w=>'- '+w).join('\n')}
+function run(){
+ const xs=rad('sys')=='xs';if(xs&&rad('ouv')=='S')$('oOB').checked=true;
+ const ouv=rad('ouv'),S=ouv=='S';
+ fill('fer',[['NX','NX, apparente'],['D','Designo, cachée'],...(ouv=='OF'?[['PV','Paumelle à visse']]:[])]);
+ fill('p',[['987300','987300, aluminium'],['987301','987301, inox'],xs?['987302','987302, aluminium à clé']:['987321','987321, inox, droite'],['','Aucune']]);
+ fill('cap',[['','Aucun'],...(S?[['807610','807610, blanc'],['807611','807611, argent'],['807612','807612, titane']]:[['807607','807607, blanc'],['807608','807608, argent'],['807609','807609, titane']])]);
+ const fer=xs?'':$('fer').value;
+ I={sys:xs?'xs':'u',ouv,fer,n:S?1:+rad('n'),din:rad('din'),w:num('w'),s:num('s'),h:num('h'),g:num('g'),p:$('p').value,k:num('k'),x:$('x').checked,prof:$('prof').value,dorm:$('dorm').value,cap:$('cap').value,tc:$('tc').checked,lim:$('lim').checked};
+ const show=(id,b)=>$(id).hidden=!b;
+ show('lS',!xs);show('bF',!xs);show('bN',!S);show('bD',!S);show('bG',!S);show('bS',I.n==2);show('bProf',fer=='PV');show('bDorm',S&&fer=='D'&&I.w>1200);show('bCap',fer=='NX');show('bTc',fer=='D'&&!S);show('bLim',fer=='D'&&!S);show('bX',xs);
+ $('wl').textContent=I.n==2?'Principal FFB':'Largeur FFB';$('dinp').textContent=I.n==2?'du vantail principal':'';
+ last=calcAll(I);const fr=xs?free(I):[];
+ $('free').textContent=fr.length?'Poignée sans prolongateur : '+fr.map(a=>a[0]==a[1]?a[0]:a[0]+' à '+a[1]).join(', ')+' mm':'';$('free').hidden=!fr.length;
+ $('pill').textContent=title();
+ $('out').innerHTML=last.err?`<div class="err">${last.err.map(e=>`<p>${esc(e)}</p>`).join('')}</div>`:
+ `<div class="card"><div class="head"><h2>À commander</h2><button type="button" id="cp">Copier la liste</button></div><table><thead><tr><th>Référence</th><th>Désignation</th><th>Qté</th></tr></thead><tbody>${last.lines.map(l=>`<tr><td class="ref">${l.ref}</td><td>${esc(l.d)}<div class="soft">${esc(l.pos.join(' ; '))}</div></td><td class="q">${l.q}${UV[l.ref]?`<div class="soft">${Math.ceil(l.q/5)} boîte${l.q>5?'s':''} de 5</div>`:''}</td></tr>`).join('')}</tbody></table></div><ul class="msg">${last.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`;
+ const b=$('cp');if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(text());b.textContent='Copié'}catch(e){const a=document.createElement('textarea');a.value=text();a.rows=8;a.style.width='100%';b.parentNode.after(a);a.select()}setTimeout(()=>b.textContent='Copier la liste',1800)};
+ try{localStorage.setItem('quinc',JSON.stringify(I))}catch(e){}
+ draw()}
+try{const o=JSON.parse(localStorage.getItem('quinc'));if(o){$(o.sys=='xs'?'sx':'su').checked=true;$('o'+o.ouv).checked=true;$('n'+(o.n==2?2:1)).checked=true;$(o.din=='L'?'dl':'dr').checked=true;for(const a of['w','s','h','g','k'])if(o[a])$(a).value=o[a];run2(o)}}catch(e){}
+function run2(o){run();for(const a of['fer','p','prof','dorm','cap'])if([...$(a).options].some(q=>q.value==o[a]))$(a).value=o[a];for(const a of['tc','lim','x'])$(a).checked=!!o[a]}
+$('f').addEventListener('input',run);$('f').addEventListener('submit',e=>e.preventDefault());
+const ro=new ResizeObserver(draw);ro.observe($('d'));run();
+}</script></body></html>
